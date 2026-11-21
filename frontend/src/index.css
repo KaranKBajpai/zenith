@@ -24,13 +24,3 @@ body {
     background: var(--bg);
     color: var(--text);
 }
-/* Signed-out placeholder page */
-.signed-out {
-    padding-top: 15vh; /* push it down from the top a bit */
-}
-
-.signed-out-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 24px;
-}

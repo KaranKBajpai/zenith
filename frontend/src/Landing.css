@@ -1,0 +1,357 @@
+/* ---- Signed-out landing page ---- */
+
+/* Header links glide down the page instead of jumping */
+html {
+    scroll-behavior: smooth;
+}
+
+/* When a header link jumps to a section, stop below the sticky header
+   (68px tall) with a little breathing room */
+#how,
+#see,
+#accuracy {
+    scroll-margin-top: 96px;
+}
+
+/* Centers each section's content, with side padding on phones */
+.landing-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---- Header ---- */
+.landing-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(22, 22, 31, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.landing-header-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 68px;
+}
+
+.landing-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.landing-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a78bfa;
+}
+
+.landing-nav {
+    margin-left: auto; /* push the links and button right */
+    display: flex;
+    gap: 24px;
+}
+
+.landing-nav a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+}
+
+.landing-nav a:hover {
+    color: #fff;
+}
+
+/* ---- Buttons ---- */
+.landing-btn {
+    font: inherit;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #a78bfa;
+    background: transparent;
+    color: #c4b5fd;
+    cursor: pointer;
+}
+
+.landing-btn:hover {
+    background: rgba(167, 139, 250, 0.12);
+}
+
+.landing-link {
+    font: inherit;
+    padding: 10px 4px;
+    border: none;
+    background: none;
+    color: #a78bfa;
+    cursor: pointer;
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+/* ---- Hero ---- */
+.landing-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* text a bit wider than the card */
+    gap: 56px;
+    align-items: center;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.landing-title {
+    margin: 0;
+    /* clamp(min, preferred, max): scales with the screen width, within limits */
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1.05;
+    font-weight: 600;
+}
+
+.landing-title-accent {
+    color: #c4b5fd;
+}
+
+.landing-lead {
+    margin: 24px 0 0;
+    font-size: 19px;
+    line-height: 1.6;
+    opacity: 0.85;
+    max-width: 640px;
+}
+
+.landing-small {
+    margin: 20px 0 0;
+    font-size: 15px;
+    opacity: 0.65;
+}
+
+/* ---- Example week card ---- */
+.landing-card {
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.landing-card-eyebrow {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.landing-card-title {
+    margin: 6px 0 18px;
+    font-size: 22px;
+}
+
+.landing-card-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto; /* day | name + detail | quality */
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 15px;
+}
+
+.landing-card-day {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.landing-card-day.tonight {
+    color: #a78bfa;
+    opacity: 1;
+}
+
+.landing-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.landing-card-detail {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.landing-card-note {
+    margin: 14px 0 0;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+/* ---- Sections ---- */
+.landing-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+/* Small purple label with a line before it */
+.landing-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 24px;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a78bfa;
+}
+
+.landing-eyebrow::before {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: #a78bfa;
+}
+
+.landing-h2 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+/* How it works: number | title | text */
+.landing-step {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.2fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.landing-step:last-child {
+    border-bottom: none;
+}
+
+.landing-step-num {
+    color: #a78bfa;
+    font-size: 18px;
+}
+
+.landing-step-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.landing-step-text {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+/* What you can see: three cards in a row */
+.landing-sights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.landing-sight {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.landing-sight-title {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.landing-sight-text {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* Accuracy: full-width indigo band */
+.landing-band {
+    padding: 72px 0;
+    background: #262a5c;
+}
+
+.landing-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+    line-height: 1.6;
+}
+
+.landing-facts p {
+    margin: 0;
+}
+
+.landing-fact-label {
+    margin-bottom: 10px !important;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* Footer */
+.landing-footer {
+    display: flex;
+    gap: 24px;
+    padding-top: 32px;
+    padding-bottom: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 15px;
+    opacity: 0.75;
+}
+
+/* ---- Phones and narrow windows: stack everything ---- */
+@media (max-width: 900px) {
+    .landing-nav {
+        display: none; /* just the brand and the Create account button */
+    }
+
+    .landing-header-row {
+        justify-content: space-between;
+    }
+
+    .landing-hero,
+    .landing-step,
+    .landing-sights,
+    .landing-facts {
+        grid-template-columns: 1fr; /* one column */
+    }
+
+    .landing-hero {
+        padding-top: 48px;
+        gap: 40px;
+    }
+
+    .landing-step {
+        gap: 8px;
+    }
+
+    .landing-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
