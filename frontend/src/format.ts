@@ -1,13 +1,40 @@
 // Small helpers that turn raw API data into what the screens show.
 
-// "2026-10-30T05:05:39Z" in "America/Denver" -> "11:05pm"
+// ---- Clock preference (12-hour or 24-hour) ----
+// Saved in this browser only (localStorage). 
+export type ClockFormat = "12h" | "24h";
+
+const CLOCK_KEY = "zenith.clock";
+
+export function getClockFormat(): ClockFormat {
+    try {
+        // Anything other than "24h" (including nothing saved yet) means 12-hour.
+        return localStorage.getItem(CLOCK_KEY) === "24h" ? "24h" : "12h";
+    } catch {
+        // Storage is blocked in some private-browsing modes: use the default.
+        return "12h";
+    }
+}
+
+export function setClockFormat(format: ClockFormat): void {
+    try {
+        localStorage.setItem(CLOCK_KEY, format);
+    } catch {
+        // Couldn't save (storage blocked).
+    }
+}
+
+// "2026-10-30T05:05:39Z" in "America/Denver" -> "11:05pm" (or "23:05" with 24-hour on)
 export function formatTime(iso: string, timeZone: string): string {
+    const use24 = getClockFormat() === "24h";
     const text = new Intl.DateTimeFormat("en-US", {
-        hour: "numeric",
+        hour: use24 ? "2-digit" : "numeric", // "08:15" vs "8:15"
         minute: "2-digit",
+        hourCycle: use24 ? "h23" : "h12",    // 0–23 hours, or 1–12 with am/pm
         timeZone,
     }).format(new Date(iso));
 
+    // "6:54 PM" -> "6:54pm". 
     return text.replace(" ", "").toLowerCase();
 }
 

@@ -4,6 +4,7 @@ import { Show, useAuth } from "@clerk/react";
 import { setTokenGetter } from "./api";
 import Home from "./Home";
 import NavBar from "./NavBar";
+import Settings from "./Settings";
 import Locations from "./Locations";
 import Satellites from "./Satellites";
 import PassDetail from "./PassDetail";
@@ -44,6 +45,7 @@ function App() {
                     <Route path="/locations" element={<Locations />} />
                     <Route path="/passes/:id" element={<PassDetail />} />
                     <Route path="/welcome" element={<Onboarding />} />
+                    <Route path="/settings" element={<Settings />} />
                 </Routes>
             </Show>
         </BrowserRouter>

@@ -66,3 +66,4 @@ Open http://localhost:5173 and create an account. Onboarding walks you through p
 
 - **Place search and town names:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [Nominatim](https://nominatim.org/). Map data is available under the Open Database License (ODbL).
 - **Satellite orbit data:** [CelesTrak](https://celestrak.org/).
+- **Settings icon:** [Feather Icons](https://feathericons.com/) (MIT license).
