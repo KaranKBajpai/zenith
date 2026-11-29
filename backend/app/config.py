@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     # start without it, since nothing can be signed in otherwise.
     clerk_jwks_url: str
 
+    # Clerk's secret key, used only to delete a user's Clerk login when they
+    # delete their account. 
+    clerk_secret_key: str | None = None
+
     @property
     def frontend_origin_list(self) -> list[str]:
         """frontend_origins split into a list, with spaces and blanks removed."""

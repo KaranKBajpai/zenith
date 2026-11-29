@@ -111,3 +111,25 @@
     background: rgba(167, 139, 250, 0.18);
     color: #c4b5fd;
 }
+
+/* ---- Danger zone ---- */
+.settings-card.danger {
+    border-color: rgba(248, 113, 113, 0.3);
+    background: rgba(248, 113, 113, 0.06);
+}
+
+.danger-text {
+    color: #f87171;
+}
+
+/* The confirm box: stacked, with space between the pieces */
+.danger-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+}
+
+.danger-confirm p {
+    margin: 0;
+}

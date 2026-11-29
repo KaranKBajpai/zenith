@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useClerk, useUser } from "@clerk/react";
+import { apiDelete, errorText } from "./api";
 import { formatTime, getClockFormat, setClockFormat, type ClockFormat } from "./format";
 import "./Settings.css";
 
@@ -18,6 +19,36 @@ function Settings() {
     function chooseClock(format: ClockFormat) {
         setClockFormat(format); // remember it (survives reloads)
         setClock(format); // redraw this page right away
+    }
+
+    // ---- Delete account ----
+    // false = just the button. true = the confirm box is showing
+    const [confirmingDelete, setConfirmingDelete] = useState(false);
+    // What they've typed in the confirm box. Must be exactly "DELETE".
+    const [confirmText, setConfirmText] = useState("");
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState<string | null>(null)
+
+    async function deleteAccount() {
+        setDeleting(true);
+        setDeleteError(null);
+        try {
+            // The backend removes their data AND their Clerk login
+            await apiDelete("/api/me");
+        } catch (err) {
+            // Nothing was deleted (the backend rolled back), so they can retry.
+            setDeleteError(errorText(err));
+            setDeleting(false);
+            return;
+        }
+
+        // Their Clerk login no longer exists. Signing out can fail.
+        // If it does, reload to the landing page instead.
+        try {
+            await signOut({redirectUrl: "/" });
+        } catch {
+            window.location.assign("/");
+        }
     }
 
     // The current time on this device, in the chosen format, as a preview
@@ -106,6 +137,63 @@ function Settings() {
                     <p className="settings-value">Source code on GitHub</p>
                     <span className="settings-chevron">↗</span>
                 </a>
+            </section>
+            {/* ---- Danger Zone ---- */}
+            <p className="settings-heading">Danger Zone</p>
+            <section className="settings-card danger">
+                {!confirmingDelete ? (
+                    <button
+                        type="button"
+                        className="settings-row settings-action"
+                        onClick={() => setConfirmingDelete(true)}
+                    >
+                        <div>
+                            <p className="settings-value danger-text">Delete account</p>
+                            <p className="settings-sub">
+                                Removes your places, satellites and account for good
+                            </p>
+                        </div>
+                    </button>
+                ) : (
+                    <div className="danger-confirm">
+                        <p className="settings-value">This can't be undone.</p>
+                        <p className="settings-sub">
+                            Your places, followed satellites and login will be permanently deleted.
+                            Type <strong>DELETE</strong> to confirm
+                        </p>
+                        <input
+                            className="edit-input"
+                            value={confirmText}
+                            onChange={(event) => setConfirmText(event.target.value)}
+                            aria-label="Type DELETE to confirm"
+                            disabled={deleting}
+                        />
+                        {deleteError && <p className="edit-error">{deleteError}</p>}
+                        <div className="edit-actions">
+                            {/* Only works once they've typed DELETE exactly */}
+                            <button
+                                type="button"
+                                className="edit-danger"
+                                onClick={deleteAccount}
+                                disabled={confirmText !== "DELETE" || deleting}
+                            >
+                                {deleting ? "Deleting..." : "Delete my account"}
+                            </button>
+                            <button
+                                type="button"
+                                className="edit-cancel"
+                                onClick={() => {
+                                    setConfirmingDelete(false);
+                                    setConfirmText("")
+                                    setDeleteError(null);
+                                }}
+                                disabled={deleting}
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                )}
             </section>
         </main>
     );

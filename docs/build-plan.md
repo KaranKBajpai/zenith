@@ -49,7 +49,7 @@
 - [x] Onboarding built — new accounts are sent to /welcome: pick a place (search or current location), pick satellites, then Home; steps unlock in order and are worked out from saved data, so refresh/back are safe
 - [x] Followed Satellites built — per-satellite week stats, expandable pass list, unfollow, Add panel with checkboxes (search, categories and descriptions wait for the bigger catalog)
 - [x] Saved Locations built — switch active place, rename, remove (last place can't be removed), add by search or current location via Nominatim (search on submit only, results cached, OpenStreetMap credited), device coordinates rounded to ~1 km
-- [ ] Settings built
+- [x] Settings built — account (email, manage account, sign out), 12/24-hour clock saved in the browser, about and credits, delete account (removes all data and the Clerk login, confirm by typing DELETE)
 - [ ] **Desktop / wide-screen layout** — mobile layout first, then widen each screen
 - [ ] Frontend wired to real backend endpoints, not mock data
 
@@ -58,6 +58,7 @@
 ## Phase 4 — Deploy, test, polish
 
 - [ ] **Spending limit set in Railway dashboard at signup**
+- [ ] Clerk webhook / background worker to clean up after failed account deletions (tech debt)
 - [ ] Backend + Postgres deployed on Railway
 - [ ] Frontend deployed on Vercel
 - [ ] **CORS updated for the deployed frontend and backend URLs**
@@ -68,3 +69,4 @@
 - [ ] Demo account seeded, credentials in README
 - [ ] **License added to repo (likely MIT)**
 - [ ] Architecture doc updated to reflect final implementation
+
