@@ -289,3 +289,36 @@
 .add-credit a {
     color: inherit;
 }
+
+/* ---- Desktop layout (1024px and wider) ---- */
+@media (min-width: 1024px) {
+    /* Places gets wider than the 480px phone column */
+    .places-page {
+        box-sizing: content-box; /* max-width = content width, padding added on top */
+        max-width: 1040px;
+        padding: 56px 40px 96px;
+    }
+
+    /* Two columns side by side */
+    .places-layout {
+        display: flex;
+        flex-wrap: wrap; /* if the window gets narrow, the panel drops below */
+        gap: 40px;
+        align-items: flex-start;
+    }
+
+    /* Left: the list takes the remaining space */
+    .places-list {
+        flex: 999 1 480px;
+    }
+
+    /* Right: fixed 380px for the add panel */
+    .places-side {
+        flex: 0 0 380px;
+    }
+
+    /* Line the panel's top up with the "Watching from" heading */
+    .places-side .edit-panel {
+        margin-top: 0;
+    }
+}
