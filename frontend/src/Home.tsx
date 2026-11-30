@@ -80,96 +80,107 @@ function Home() {
     const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const showTimezoneBanner = deviceTz !== tz;
 
+    const followingRow =
+        followedCount !== null ? (
+            <>
+                <span>Following {plural(followedCount, "satellite")}</span>
+                <Link to="/satellites" className="footer-link">
+                    Manage satellites
+                </Link>
+            </>
+        ) : null;
+
     return (
-        <main className="page">
-            {/* The header is the way into Saved Locations */}
-            <Link to="/locations" className="location-link">
-                <p className="eyebrow">Saved place</p>
-                <h1 className="location-name">{location.nickname}</h1>
-            </Link>
-            <p className="location-meta">
-                {formatCoordinates(location.latitude, location.longitude)} ·{" "}
-                {timeZoneAbbreviation(tz)}
-            </p>
-
-            {/* Summary sentence */}
-            <p className="summary">
-                {plural(passesToday, "pass")} visible today · {daysWithPasses} of the
-                next 7 days have something.
-            </p>
-
-            {/* The very next pass, if there is one */}
-            {nextPass ? (
-                <p className="next-pass">
-                    • {nextPass.satellite.name}{" "}
-                    {timeUntil(nextPass.appear_time) === "now"
-                        ? "is up now"
-                        : `in ${timeUntil(nextPass.appear_time)}`}{" "}
-                    · look {compassDirection(nextPass.appear_azimuth)}, peaking{" "}
-                    {Math.round(nextPass.max_altitude)}°{" "}
-                    {compassDirection(nextPass.culminate_azimuth)}
-                </p>
-            ) : (
-                <p className="next-pass">No visible passes in the next 7 days.</p>
-            )}
-
-            {showTimezoneBanner && (
-                <div className="tz-banner">
-                    All times below are local to {location.nickname}, not your
-                    device's time.
-                </div>
-            )}
-
-            {/* The week */}
-            <div className="section-heading">
-                <span className="section-title">Next 7 days</span>
-                <span>
-                    {plural(allPasses.length, "pass")} · {plural(daysWithPasses, "day")}
-                </span>
-            </div>
-
-            {days.map((day) => {
-                const { weekday, monthDay } = formatDayHeading(day.date);
-                const isToday = day.date === today;
-
-                return (
-                    <section key={day.date} className="day">
-                        <div className="day-heading">
-                            <span>
-                                <span className={isToday ? "day-name today" : "day-name"}>
-                                    {isToday ? "Today" : weekday}
-                                </span>
-                                {monthDay}
-                            </span>
-                            {day.passes.length > 0 && (
-                                <span>{plural(day.passes.length, "pass")}</span>
-                            )}
-                        </div>
-
-                        {day.passes.length === 0 ? (
-                            <p className="empty">Nothing visible this night.</p>
-                        ) : (
-                            day.passes.map((p) => (
-                                // The whole card is a link to its detail page.
-                                // Key moves to the link, since it's now the outer element
-                                <Link key={p.id} to={`/passes/${p.id}`} className="pass-link">
-                                    <PassCard pass={p} timeZone={tz} />
-                                </Link>
-                            ))
-                        )}
-                    </section>
-                );
-            })}
-
-            {/* Footer: how many satellites you follow */}
-            {followedCount !== null && (
-                <div className="footer">
-                    <span>Following {plural(followedCount, "satellite")}</span>
-                    <Link to="/satellites" className="footer-link">
-                        Manage satellites
+        <main className="page home-page">
+            <div className="home-layout">
+                <div className="home-side">
+                    <Link to="/locations" className="location-link">
+                        <p className="eyebrow">Saved Place</p>
+                        <h1 className="location-name">{location.nickname}</h1>
                     </Link>
+                    <p className="location-meta">
+                        {formatCoordinates(location.latitude, location.longitude)} ·{" "}
+                        {timeZoneAbbreviation(tz)}
+                    </p>
+
+                    {/* Summary sentance */}
+                    <p className="summary">
+                        {plural(passesToday, "pass")} visible today · {daysWithPasses} of the
+                        next 7 days have something.
+                    </p>
+
+                    {/* The very next pass, if there is one */}
+                    {nextPass ? (
+                        <p className="next-pass">
+                            • {nextPass.satellite.name}{" "}
+                            {timeUntil(nextPass.appear_time) === "now"
+                                ? "is up now"
+                                : `in ${timeUntil(nextPass.appear_time)}`}{" "}
+                            · look {compassDirection(nextPass.appear_azimuth)}, peaking{" "}
+                            {Math.round(nextPass.max_altitude)}°{" "}
+                            {compassDirection(nextPass.culminate_azimuth)}
+                        </p>
+                    ) : (
+                        <p className="next-pass">No visible passes in the next 7 days.</p>
+                    )}
+
+                    {/* Desktop copy of the footer (hidden on phones) */}
+                    {followingRow && <div className="footer footer-side">{followingRow}</div>}
                 </div>
-            )}
+
+                {/* ---- Right column: the week ---- */}
+                <div className="home-week">
+                    {showTimezoneBanner && (
+                        <div className="tz-banner">
+                            All times below are local to {location.nickname}, not your
+                            device's time.
+                        </div>
+                    )}
+
+                    {/* The week */}
+                    <div className="section-heading">
+                        <span className="section-title">Next 7 days</span>
+                        <span>
+                            {plural(allPasses.length, "pass")} · {plural(daysWithPasses, "day")}
+                        </span>
+                    </div>
+
+                    {days.map((day) => {
+                        const { weekday, monthDay } = formatDayHeading(day.date);
+                        const isToday = day.date === today;
+
+                        return (
+                            <section key={day.date} className="day">
+                                <div className="day-heading">
+                                    <span>
+                                        <span className={isToday ? "day-name today" : "day-name"}>
+                                            {isToday ? "Today" : weekday}
+                                        </span>
+                                        {monthDay}
+                                    </span>
+                                    {day.passes.length > 0 && (
+                                        <span>{plural(day.passes.length, "pass")}</span>
+                                    )}
+                                </div>
+
+                                {day.passes.length === 0 ? (
+                                    <p className="empty">Nothing visible this night.</p>
+                                ) : (
+                                    day.passes.map((p) => (
+                                        // The whole card is a link to its detail page
+                                        <Link key={p.id} to={`/passes/${p.id}`} className="pass-link">
+                                            <PassCard pass={p} timeZone={tz} />
+                                        </Link>
+                                    ))
+                                )}
+                            </section>
+                        );
+                    })}
+
+                    {/* Phone copy of the footer (hidden on desktop) */}
+                    {followingRow && <div className="footer footer-bottom">{followingRow}</div>}
+                </div>
+            </div>
         </main>
     );
 }

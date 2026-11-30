@@ -193,3 +193,48 @@
     color: inherit;
     text-decoration: none;
 }
+
+/* ---- Desktop layout (1024px and wider) ---- */
+
+/* The desktop copy of the footer is hidden on phones */
+.footer-side {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    /* Home gets wider than the 480px phone column every other page uses */
+    .home-page {
+        box-sizing: content-box; /* max-width = content width, padding added on top */
+        max-width: 1120px;
+        padding: 56px 40px 96px;
+    }
+
+    /* Two columns side by side */
+    .home-layout {
+        display: flex;
+        flex-wrap: wrap; /* if the window gets narrow, the week drops below */
+        gap: 64px;
+        align-items: flex-start; /* lets the left column stay short, so it can stick */
+    }
+
+    /* Left column: fixed 320px, pinned while you scroll the week */
+    .home-side {
+        flex: 0 0 320px;
+        position: sticky;
+        top: 72px; /* just below the top nav bar */
+    }
+
+    /* Right column: takes all the remaining space */
+    .home-week {
+        flex: 999 1 560px;
+    }
+
+    /* Swap which footer copy shows */
+    .footer-side {
+        display: flex;
+    }
+
+    .footer-bottom {
+        display: none;
+    }
+}
