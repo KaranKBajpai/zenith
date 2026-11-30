@@ -90,7 +90,7 @@ function Onboarding() {
     }
 
     return (
-        <main className="page onboarding">
+        <main className="page onboarding onboarding-page">
             <p className="eyebrow">Zenith</p>
             <h1 className="location-name">Know when a satellite crosses your sky.</h1>
             <p className="summary">

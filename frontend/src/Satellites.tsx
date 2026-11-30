@@ -77,7 +77,7 @@ function Satellites() {
     // The Add panel replaces the list while it's open.
     if (showAdd) {
         return (
-            <main className="page">
+            <main className="page satellites-page">
                 <AddSatellites
                     satellites={satellites.satellites}
                     busyId={busyId}
@@ -90,7 +90,7 @@ function Satellites() {
     }
 
     return (
-        <main className="page">
+        <main className="page satellites-page">
             <Link to="/" className="back-link">
                 ← Your week
             </Link>

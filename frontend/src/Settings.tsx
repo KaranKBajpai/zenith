@@ -59,7 +59,7 @@ function Settings() {
     const email = user?.primaryEmailAddress?.emailAddress;
 
     return (
-        <main className="page">
+        <main className="page settings-page">
             <h1 className="page-title">Settings</h1>
 
             {/* ---- Account ---- */}

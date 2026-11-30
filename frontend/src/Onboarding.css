@@ -93,3 +93,12 @@
     font-size: 14px;
     opacity: 0.6;
 }
+
+/* Desktop: one narrow column keeps attention on the current step. */
+@media (min-width: 1024px) {
+    .onboarding-page {
+        box-sizing: content-box;
+        max-width: 640px;
+        padding: 56px 40px 96px;
+    }
+}

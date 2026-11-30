@@ -133,3 +133,12 @@
 .danger-confirm p {
     margin: 0;
 }
+
+/* Desktop: short rows, so 640px is plenty. */
+@media (min-width: 1024px) {
+    .settings-page {
+        box-sizing: content-box;
+        max-width: 640px;
+        padding: 56px 40px 96px;
+    }
+}

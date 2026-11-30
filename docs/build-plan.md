@@ -45,20 +45,19 @@
 - [x] Home (week view) built — real passes for the active location, 7 local calendar days, next-pass countdown, timezone banner when the location's zone differs from the device's
 - [x] Quality label (Excellent / Good / Fair) based on brightness, not max altitude — cutoffs: -2.0 or brighter / down to 0.0 / dimmer
 - [x] Pass Detail built — when and where to look, plain-English summary, Appears / Peak / Fades card, how-to-watch steps (fades mid-sky vs sinks, from real data), where you're watching from with "worked out N ago", also-this-week links; another user's pass returns the same 404 as a missing one
-- [ ] Sky Map built
 - [x] Onboarding built — new accounts are sent to /welcome: pick a place (search or current location), pick satellites, then Home; steps unlock in order and are worked out from saved data, so refresh/back are safe
 - [x] Followed Satellites built — per-satellite week stats, expandable pass list, unfollow, Add panel with checkboxes (search, categories and descriptions wait for the bigger catalog)
 - [x] Saved Locations built — switch active place, rename, remove (last place can't be removed), add by search or current location via Nominatim (search on submit only, results cached, OpenStreetMap credited), device coordinates rounded to ~1 km
 - [x] Settings built — account (email, manage account, sign out), 12/24-hour clock saved in the browser, about and credits, delete account (removes all data and the Clerk login, confirm by typing DELETE)
-- [ ] **Desktop / wide-screen layout** — mobile layout first, then widen each screen
-- [ ] Frontend wired to real backend endpoints, not mock data
-
+- [x] Desktop layout — Home and Places in two columns (Places' add panel always open via useIsDesktop), Pass Detail in two columns, Satellites/Settings/Onboarding in a wider centered column; phone layout unchanged
+- [x] Frontend wired to real backend endpoints, not mock data — every signed-in screen reads and writes through the API with the user's Clerk token; only the landing page's "Example week" preview is static, on purpose
 ---
 
 ## Phase 4 — Deploy, test, polish
 
 - [ ] **Spending limit set in Railway dashboard at signup**
 - [ ] Clerk webhook / background worker to clean up after failed account deletions (tech debt)
+- [ ] Sky Map built
 - [ ] Backend + Postgres deployed on Railway
 - [ ] Frontend deployed on Vercel
 - [ ] **CORS updated for the deployed frontend and backend URLs**
