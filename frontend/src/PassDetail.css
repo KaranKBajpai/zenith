@@ -223,3 +223,50 @@
     font-size: 22px;
     opacity: 0.5;
 }
+
+/* ---- Desktop layout (1024px and wider) ---- */
+@media (min-width: 1024px) {
+    /* Pass Detail gets wider than the 480px phone column */
+    .detail-page {
+        box-sizing: content-box; /* max-width = content width, padding added on top */
+        max-width: 1040px;
+        padding: 56px 40px 96px;
+    }
+
+    /* Keep long sentences readable */
+    .detail-lead,
+    .detail-tz-note {
+        max-width: 680px;
+    }
+
+    /* Two columns side by side */
+    .detail-columns {
+        display: flex;
+        flex-wrap: wrap; /* if the window gets narrow, the right column drops below */
+        gap: 56px;
+        align-items: flex-start;
+        margin-top: 40px;
+    }
+
+    /* Left: takes the remaining space */
+    .detail-main {
+        flex: 999 1 520px;
+    }
+
+    /* Right: fixed 340px */
+    .detail-side {
+        flex: 0 0 340px;
+    }
+
+    /* The card no longer needs space above it: the columns provide it */
+    .detail-main .detail-card {
+        margin-top: 0;
+    }
+
+    /* Nothing above the first right-column section, so no divider line */
+    .detail-side .detail-section:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+}
