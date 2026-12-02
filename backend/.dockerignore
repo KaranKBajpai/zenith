@@ -1,0 +1,6 @@
+# Never upload these to Fly
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/

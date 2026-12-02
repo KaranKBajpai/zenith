@@ -1,0 +1,33 @@
+# Fly's settings for the Zenith backend.
+# The app name must be unique across all of Fly.
+app = "zenith-karan"
+
+# Seattle: the closest Fly region to your Supabase database in Oregon
+primary_region = "sea"
+
+[build]
+# Empty on purpose: Fly finds and uses the Dockerfile in this folder
+
+[deploy]
+# Runs once before each new version starts. If it fails, the deploy stops
+# and the old version keeps running.
+release_command = "alembic upgrade head"
+
+[env]
+# Non-secret settings. Secrets (database URL, Clerk keys) are set separately.
+LOG_LEVEL = "INFO"
+
+[http_service]
+internal_port = 8080
+force_https = true
+# Never stop the machine: the scheduler needs it running to fire at 4 AM
+auto_stop_machines = "off"
+auto_start_machines = true
+min_machines_running = 1
+processes = ["app"]
+
+[[vm]]
+# 512MB to fit Skyfield, numpy and the timezone data comfortably
+memory = "512mb"
+cpu_kind = "shared"
+cpus = 1
