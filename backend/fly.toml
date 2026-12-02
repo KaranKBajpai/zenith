@@ -2,8 +2,8 @@
 # The app name must be unique across all of Fly.
 app = "zenith-karan"
 
-# Seattle: the closest Fly region to your Supabase database in Oregon
-primary_region = "sea"
+# San Jose: the closest active Fly region to your Supabase database in Oregon
+primary_region = "sjc"
 
 [build]
 # Empty on purpose: Fly finds and uses the Dockerfile in this folder
