@@ -33,6 +33,7 @@ timezonefinder==9.0.0
 timezonefinder-data==3.2026.4
 typing-inspection==0.4.4
 typing_extensions==4.16.0
+tzdata==2026.6
 tzlocal==5.4.4
 urllib3==2.8.0
 uvicorn==0.53.0
