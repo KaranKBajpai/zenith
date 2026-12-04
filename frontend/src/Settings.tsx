@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useClerk, useUser } from "@clerk/react";
+import { Link } from "react-router";
 import { apiDelete, errorText } from "./api";
 import { formatTime, getClockFormat, setClockFormat, type ClockFormat } from "./format";
 import "./Settings.css";
@@ -137,6 +138,10 @@ function Settings() {
                     <p className="settings-value">Source code on GitHub</p>
                     <span className="settings-chevron">↗</span>
                 </a>
+                <Link className="settings-row settings-action" to="/privacy">
+                    <p className="settings-value">Privacy policy</p>
+                    <span className="settings-chevron">›</span>
+                </Link>
             </section>
             {/* ---- Danger Zone ---- */}
             <p className="settings-heading">Danger Zone</p>

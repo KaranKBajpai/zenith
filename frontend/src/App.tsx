@@ -10,6 +10,7 @@ import Satellites from "./Satellites";
 import PassDetail from "./PassDetail";
 import SignedOutPage from "./SignedOutPage";
 import Onboarding from "./Onboarding";
+import Privacy from "./Privacy";
 
 // Hands Clerk's getToken to api.ts, so every request can carry the token.
 // It draws nothing on screen.
@@ -21,12 +22,10 @@ function AuthBridge() {
     return null;
 }
 
-// Which page shows for which address.
-function App() {
+function MainApp() {
     return (
-        <BrowserRouter>
-            {/* Signed out: show only the sign-in page. The routes below are inside the
-              signed-in branch, so typing /locations or /passes/5 still lands here. */}
+        <>
+            {/* Signed out: show only the sign-in page */}
             <Show when="signed-out">
                 <SignedOutPage />
             </Show>
@@ -48,6 +47,22 @@ function App() {
                     <Route path="/settings" element={<Settings />} />
                 </Routes>
             </Show>
+        </>
+    );
+}
+
+// Checks the address first, then sign-in.
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                {/* Public: anyone can open it, signed in or not.
+                    Google needs to reach this to approve sign-in. */}
+                <Route path="/privacy" element={<Privacy />} />
+
+                {/* "/*" means "any other address, including deeper ones like /passes/5". */}
+                <Route path="/*" element={<MainApp />} />
+            </Routes>
         </BrowserRouter>
     );
 }

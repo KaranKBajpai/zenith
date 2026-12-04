@@ -1,5 +1,6 @@
 import { SignInButton, SignUpButton } from "@clerk/react";
 import "./Landing.css";
+import { Link } from "react-router";
 
 // The hero card's example week. Illustration, not live data, and labeled
 // that way on the page. Only satellites Zenith actually tracks.
@@ -187,6 +188,7 @@ function SignedOutPage() {
             <footer className="landing-inner landing-footer">
                 <span className="landing-brand">Zenith</span>
                 <span>For anyone who’s ever wondered what that moving star was.</span>
+                <Link to="/privacy">Privacy policy</Link>
             </footer>
         </div>
     );

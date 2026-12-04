@@ -1,0 +1,24 @@
+/* Text pages read best around 65–75 characters wide. */
+.privacy-page {
+    max-width: 680px;
+    padding-bottom: 64px;
+}
+
+.privacy-back {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.privacy-updated {
+    opacity: 0.7;
+    margin-top: -8px;
+}
+
+.privacy-page h2 {
+    margin-top: 32px;
+}
+
+/* Breathing room between list items. */
+.privacy-page li {
+    margin-bottom: 8px;
+}
