@@ -138,22 +138,29 @@
     }
 }
 
-/* Phones (under 768px): tab bar, plus the avatar floating top-right */
+/* Phones (under 768px): tab bar at the bottom, plus a small header row on top */
 @media (max-width: 767px) {
-    .topbar-brand,
+    /* The page links live in the bottom tab bar on phones, so hide them up here.
+       (ZENITH stays visible now, on the left of the header row.) */
     .topbar-links {
         display: none;
     }
 
-    /* The top bar shrinks to just the avatar, floating in the corner */
+    /* The top bar becomes a normal row: ZENITH on the left, avatar on the right.
+       It takes up real space, so page content starts BELOW it instead of under it. */
     .topbar {
-        position: absolute;
-        top: 16px;
-        right: 16px;
-        padding: 0;
+        position: static;      /* not floating anymore; scrolls away with the page */
+        padding: 12px 16px;    /* 16px sides line up with the page's side margin */
         background: none;
         backdrop-filter: none;
-        border: none;
+        border-bottom: none;
+    }
+
+    /* Undo the desktop rule that sets margin-left to 0 when links come first.
+       The links are hidden but still in the page, so that rule would still match
+       and pull the avatar left. margin-left: auto pushes it back to the right edge. */
+    .topbar-links + .topbar-account {
+        margin-left: auto;
     }
 
     /* Room at the bottom so the tab bar doesn't cover the end of the page */

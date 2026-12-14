@@ -5,6 +5,13 @@
     padding: 32px 16px 48px;
 }
 
+/* Phones */
+@media (max-width: 767px) {
+    .page {
+        padding-top: 8px;
+    }
+}
+
 .message {
     color: var(--muted);
 }
