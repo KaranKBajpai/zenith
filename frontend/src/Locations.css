@@ -49,10 +49,18 @@
     gap: 2px;
 }
 
+/* Name + "Watching from here" pill. flex-wrap lets the pill drop to its own
+   line when the name is long, instead of squashing both onto two lines. */
 .place-title {
     display: flex;
+    flex-wrap: wrap;   /* allow a second line when there isn't room */
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
+}
+
+/* Keep the pill's words together: "WATCHING FROM HERE" never splits. */
+.place-title .pass-tag {
+    white-space: nowrap;
 }
 
 .place-name {
